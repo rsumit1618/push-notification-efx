@@ -1,0 +1,15 @@
+{
+  "name": "fcm-node-server",
+  "version": "1.0.0",
+  "description": "Node.js backend script and server for sending FCM Push Notifications using Firebase Admin SDK",
+  "main": "send_notification.js",
+  "scripts": {
+    "send": "node send_notification.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.1"
+  }
+}
