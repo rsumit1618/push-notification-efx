@@ -8,23 +8,15 @@ import 'views/step_by_step_guide_tab.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  debugPrint('\n======================================================');
-  debugPrint('🔥 Initializing Firebase App...');
-  debugPrint('======================================================');
-
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    debugPrint('✅ Firebase initialized successfully with DefaultFirebaseOptions.');
   } catch (e) {
-    debugPrint('⚠️ Initial options setup note: $e');
     try {
-      // Fallback for native Android google-services.json configuration
       await Firebase.initializeApp();
-      debugPrint('✅ Firebase initialized via native google-services.json.');
     } catch (e2) {
-      debugPrint('❌ Firebase initialization error: $e2');
+      debugPrint('Firebase initialization error: $e2');
     }
   }
 
