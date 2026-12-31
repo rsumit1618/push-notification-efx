@@ -8,12 +8,15 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 // Top-level background notification message handler
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  debugPrint('🌙 [FID Background Notification] ID: ${message.messageId} | Title: ${message.notification?.title}');
+  debugPrint(
+    '🌙 [FID Background Notification] ID: ${message.messageId} | Title: ${message.notification?.title}',
+  );
 }
 
 class PushNotificationService {
-  static const MethodChannel _fidChannel =
-      MethodChannel('com.pushnotification.push_notification_efx/fid');
+  static const MethodChannel _fidChannel = MethodChannel(
+    'com.pushnotification.push_notification_efx/fid',
+  );
 
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
@@ -36,19 +39,19 @@ class PushNotificationService {
     const DarwinInitializationSettings initializationSettingsDarwin =
         DarwinInitializationSettings();
 
-    const InitializationSettings initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid,
-      iOS: initializationSettingsDarwin,
-      macOS: initializationSettingsDarwin,
-    );
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
+          android: initializationSettingsAndroid,
+          iOS: initializationSettingsDarwin,
+          macOS: initializationSettingsDarwin,
+        );
 
-    await _flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
-    );
+    await _flutterLocalNotificationsPlugin.initialize(initializationSettings);
 
     await _flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(_channel);
   }
 
@@ -75,7 +78,9 @@ class PushNotificationService {
 
       // 4. Foreground notification listener
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-        debugPrint('📩 [FID Foreground Notification] Title: "${message.notification?.title}"');
+        debugPrint(
+          '📩 [FID Foreground Notification] Title: "${message.notification?.title}"',
+        );
 
         RemoteNotification? notification = message.notification;
         AndroidNotification? android = message.notification?.android;
@@ -109,13 +114,16 @@ class PushNotificationService {
 
       // 5. Handle app opened from notification
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-        debugPrint('👆 [Notification Tapped] Title: ${message.notification?.title}');
+        debugPrint(
+          '👆 [Notification Tapped] Title: ${message.notification?.title}',
+        );
       });
 
       // 6. Fetch FID via Native MethodChannel & Subscribe to FID Topic
       String? fid = await getFid();
       if (fid != null) {
-        final String sanitizedTopic = 'fid_${fid.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_')}';
+        final String sanitizedTopic =
+            'fid_${fid.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_')}';
         await _firebaseMessaging.subscribeToTopic(sanitizedTopic);
       }
     } catch (e) {
@@ -130,7 +138,9 @@ class PushNotificationService {
     try {
       final String? fid = await _fidChannel.invokeMethod<String>('getFid');
       if (fid != null) {
-        debugPrint('🆔 Native MethodChannel Firebase Installation ID (FID): $fid');
+        debugPrint(
+          '🆔 Native MethodChannel Firebase Installation ID (FID): $fid',
+        );
         log('FID: $fid');
       }
       return fid;

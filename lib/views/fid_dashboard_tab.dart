@@ -10,7 +10,8 @@ class FidDashboardTab extends StatefulWidget {
 }
 
 class _FidDashboardTabState extends State<FidDashboardTab> {
-  final PushNotificationService _notificationService = PushNotificationService();
+  final PushNotificationService _notificationService =
+      PushNotificationService();
   String? _fid;
   bool _isLoading = true;
 
@@ -97,10 +98,7 @@ class _FidDashboardTabState extends State<FidDashboardTab> {
                 const Text(
                   'Targeting this device instance directly via Firebase Installation ID (FID)',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.white70),
                 ),
               ],
             ),
@@ -125,7 +123,10 @@ class _FidDashboardTabState extends State<FidDashboardTab> {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.key_rounded, color: Color(0xFF673AB7)),
+                          const Icon(
+                            Icons.key_rounded,
+                            color: Color(0xFF673AB7),
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             'Firebase Installation ID (FID)',
@@ -167,7 +168,8 @@ class _FidDashboardTabState extends State<FidDashboardTab> {
                             ),
                           ),
                           child: SelectableText(
-                            _fid ?? 'Firebase Installation ID (FID) unavailable',
+                            _fid ??
+                                'Firebase Installation ID (FID) unavailable',
                             style: const TextStyle(
                               fontFamily: 'monospace',
                               fontSize: 15,
@@ -187,7 +189,9 @@ class _FidDashboardTabState extends State<FidDashboardTab> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onPressed: _fid != null ? () => _copyToClipboard(_fid!) : null,
+                      onPressed: _fid != null
+                          ? () => _copyToClipboard(_fid!)
+                          : null,
                       icon: const Icon(Icons.copy_rounded),
                       label: const Text(
                         'Copy FID to Clipboard',

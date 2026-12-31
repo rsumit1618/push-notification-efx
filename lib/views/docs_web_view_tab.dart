@@ -254,7 +254,9 @@ node send_notification.js "FID Push" "Testing notification" --fid=eVdKFXWWQE2_Z3
     setState(() {
       _isLocalDoc = false;
     });
-    _controller.loadRequest(Uri.parse('https://firebase.google.com/docs/cloud-messaging'));
+    _controller.loadRequest(
+      Uri.parse('https://firebase.google.com/docs/cloud-messaging'),
+    );
   }
 
   @override
@@ -351,9 +353,7 @@ node send_notification.js "FID Push" "Testing notification" --fid=eVdKFXWWQE2_Z3
           ),
 
         // Embedded WebView
-        Expanded(
-          child: WebViewWidget(controller: _controller),
-        ),
+        Expanded(child: WebViewWidget(controller: _controller)),
       ],
     );
   }

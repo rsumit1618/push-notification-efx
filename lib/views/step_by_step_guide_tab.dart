@@ -33,7 +33,10 @@ class StepByStepGuideTab extends StatelessWidget {
             children: [
               Row(
                 children: const [
-                  Icon(Icons.integration_instructions_rounded, color: Color(0xFF673AB7)),
+                  Icon(
+                    Icons.integration_instructions_rounded,
+                    color: Color(0xFF673AB7),
+                  ),
                   SizedBox(width: 10),
                   Text(
                     'Step-by-Step Integration Guide',
@@ -147,7 +150,8 @@ Future<void> setupFidPushNotifications() async {
           stepNumber: '6',
           icon: Icons.http_rounded,
           title: 'Send Notification via Express REST API',
-          description: 'Trigger notifications targeting FID via Express HTTP POST endpoint:',
+          description:
+              'Trigger notifications targeting FID via Express HTTP POST endpoint:',
           codeSnippet: '''
 POST http://localhost:3000/send-by-fid
 Content-Type: application/json
@@ -174,9 +178,7 @@ Content-Type: application/json
 
     return Card(
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(18.0),
         child: Column(
