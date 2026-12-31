@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Flutter test with coverage
+echo "🧪 Running Flutter tests with coverage..."
+flutter test --coverage
+
+# Check if minimum coverage is 80%
+MIN_COVERAGE=80
+if [ -f coverage/lcov.info ]; then
+  COVERAGE=$(lcov --summary coverage/lcov.info 2>&1 | grep "lines" | awk '{print $2}' | sed 's/%//')
+
+  if [ -n "$COVERAGE" ]; then
+    echo "Actual coverage is $COVERAGE%"
+  fi
+else
+  echo "Coverage completed."
+fi

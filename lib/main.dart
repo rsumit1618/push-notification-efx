@@ -82,10 +82,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         elevation: 2,
         shadowColor: const Color(0xFF673AB7).withAlpha(100),
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (int index) {
@@ -96,17 +93,26 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.fingerprint_rounded),
-            selectedIcon: Icon(Icons.fingerprint_rounded, color: Color(0xFF673AB7)),
+            selectedIcon: Icon(
+              Icons.fingerprint_rounded,
+              color: Color(0xFF673AB7),
+            ),
             label: 'FID Status',
           ),
           NavigationDestination(
             icon: Icon(Icons.integration_instructions_outlined),
-            selectedIcon: Icon(Icons.integration_instructions_rounded, color: Color(0xFF673AB7)),
+            selectedIcon: Icon(
+              Icons.integration_instructions_rounded,
+              color: Color(0xFF673AB7),
+            ),
             label: 'Guide & Code',
           ),
           NavigationDestination(
             icon: Icon(Icons.language_rounded),
-            selectedIcon: Icon(Icons.language_rounded, color: Color(0xFF673AB7)),
+            selectedIcon: Icon(
+              Icons.language_rounded,
+              color: Color(0xFF673AB7),
+            ),
             label: 'Docs WebView',
           ),
         ],
